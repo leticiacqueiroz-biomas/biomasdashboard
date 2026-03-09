@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects in Piracanga</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --eco: #1a6b3c;
+    --eco-light: #e8f5ee;
+    --eco-mid: #4caf7d;
+    --soc: #1e4b8a;
+    --soc-light: #e8eef8;
+    --soc-mid: #4a7fd4;
+    --dual: #6b1e7a;
+    --dual-light: #f2e8f6;
+    --ctx: #8a4a1e;
+    --ctx-light: #f6ede8;
+    --gap: #c0392b;
+    --gap-light: #fdecea;
+    --bg: #f5f3ef;
+    --surface: #ffffff;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --border: #e0ddd8;
+    --accent: #d4a843;
+    --navy: #0a1628;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* ── HEADER ─────────────────────────────────── */
+  .header {
+    background: #0e1c12;
+    padding: 32px 48px 28px;
+    position: relative; overflow: hidden;
+  }
+  .header::before {
+    content:''; position:absolute; top:-60px; right:-60px;
+    width:300px; height:300px;
+    background:radial-gradient(circle,rgba(76,175,125,.18) 0%,transparent 70%);
+    border-radius:50%;
+  }
+  .header-tag {
+    font-family:'Syne',sans-serif; font-size:10px; font-weight:700;
+    letter-spacing:3px; text-transform:uppercase; color:var(--eco-mid); margin-bottom:8px;
+  }
+  .header h1 {
+    font-family:'Syne',sans-serif; font-size:clamp(20px,3.5vw,32px);
+    font-weight:800; color:#fff; line-height:1.15;
+  }
+  .header h1 span { color:var(--accent); }
+  .header-sub { font-size:12px; color:rgba(255,255,255,.45); margin-top:6px; font-weight:300; }
+
+  /* ── NAV TABS ────────────────────────────────── */
+  .nav-tabs {
+    background:#0e1c12; border-top:1px solid rgba(255,255,255,.08);
+    display:flex; gap:0; padding:0 48px;
+  }
+  .nav-tab {
+    font-family:'Syne',sans-serif; font-size:12px; font-weight:600;
+    letter-spacing:.8px; text-transform:uppercase;
+    padding:14px 22px; color:rgba(255,255,255,.45);
+    border-bottom:2px solid transparent; cursor:pointer;
+    transition:all .18s ease; white-space:nowrap;
+  }
+  .nav-tab:hover { color:rgba(255,255,255,.75); }
+  .nav-tab.active { color:#fff; border-bottom-color:var(--eco-mid); }
+
+  /* ── SECTIONS ────────────────────────────────── */
+  .section { display:none; }
+  .section.active { display:block; }
+
+  /* ══════════════════════════════════════════════
+     SECTION 1 — LIVING DASHBOARD
+  ══════════════════════════════════════════════ */
+  .indices-bg {
+    background: var(--navy);
+    padding: 36px 48px 48px;
+  }
+  .indices-title {
+    font-family:'Syne',sans-serif; font-size:11px; font-weight:700;
+    letter-spacing:3px; text-transform:uppercase; color:var(--eco-mid);
+    margin-bottom:6px;
+  }
+  .indices-subtitle {
+    font-family:'Syne',sans-serif; font-size:clamp(16px,2.5vw,22px);
+    font-weight:700; color:#fff; margin-bottom:32px;
+  }
+
+  /* Scale bar */
+  .scale-bar-wrap { display:flex; align-items:center; gap:0; margin-bottom:36px; }
+  .scale-label-0 { font-size:11px; color:rgba(255,255,255,.5); margin-right:8px; }
+  .scale-label-100 { font-size:11px; color:rgba(255,255,255,.5); margin-left:8px; }
+  .scale-bar {
+    display:flex; flex:1; border-radius:4px; overflow:hidden; height:22px;
+  }
+  .scale-seg {
+    display:flex; align-items:center; justify-content:center;
+    font-size:10px; font-weight:600; color:#fff; flex:1;
+  }
+  .scale-ticks {
+    display:flex; margin-left: calc(1em + 8px); margin-right: calc(1em + 8px);
+    justify-content:space-between; font-size:10px;
+    color:rgba(255,255,255,.35); margin-top:3px; margin-bottom:20px;
+  }
+
+  /* Indices grid */
+  .indices-grid {
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:20px;
+  }
+  .index-card {
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:14px;
+    padding:24px 18px 20px;
+    display:flex; flex-direction:column; align-items:center;
+    text-align:center;
+    transition:background .2s, transform .2s;
+    cursor:default;
+  }
+  .index-card:hover {
+    background:rgba(255,255,255,.09);
+    transform:translateY(-2px);
+  }
+
+  /* Donut ring */
+  .donut-wrap { position:relative; width:88px; height:88px; margin-bottom:14px; }
+  .donut-svg { width:88px; height:88px; transform:rotate(-90deg); }
+  .donut-track { fill:none; stroke:rgba(255,255,255,.1); stroke-width:7; }
+  .donut-fill  { fill:none; stroke-width:7; stroke-linecap:round;
+                 transition:stroke-dasharray .8s ease; }
+  .donut-pct {
+    position:absolute; inset:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .donut-num {
+    font-family:'Syne',sans-serif; font-size:18px; font-weight:800; color:#fff;
+    line-height:1;
+  }
+  .donut-icon { font-size:20px; margin-bottom:4px; }
+
+  .index-name {
+    font-family:'Syne',sans-serif; font-size:11px; font-weight:700;
+    letter-spacing:.5px; text-transform:uppercase; color:#fff;
+    margin-bottom:6px; line-height:1.25;
+  }
+  .index-question {
+    font-size:11px; color:rgba(255,255,255,.5); font-style:italic;
+    line-height:1.4; margin-bottom:12px;
+  }
+  .index-sublist {
+    list-style:none; width:100%; text-align:left;
+  }
+  .index-sublist li {
+    font-size:11px; color:rgba(255,255,255,.6);
+    padding:3px 0; border-bottom:1px solid rgba(255,255,255,.06);
+    display:flex; gap:6px; align-items:flex-start;
+  }
+  .index-sublist li:last-child { border-bottom:none; }
+  .sublist-num { color:var(--eco-mid); font-weight:700; flex-shrink:0; }
+
+  /* Color band by score */
+  .fill-red    { stroke:#e74c3c; }
+  .fill-orange { stroke:#e67e22; }
+  .fill-yellow { stroke:#f1c40f; }
+  .fill-lime   { stroke:#2ecc71; }
+  .fill-green  { stroke:#27ae60; }
+
+  /* Process link pill */
+  .process-links { display:flex; flex-wrap:wrap; gap:4px; margin-top:8px; justify-content:center; }
+  .process-link-pill {
+    font-size:10px; font-weight:700; padding:2px 8px; border-radius:10px;
+    cursor:pointer; transition:opacity .15s;
+  }
+  .process-link-pill:hover { opacity:.75; }
+  .pill-eco  { background:var(--eco-light); color:var(--eco); }
+  .pill-soc  { background:var(--soc-light); color:var(--soc); }
+  .pill-dual { background:var(--dual-light); color:var(--dual); }
+
+  /* ══════════════════════════════════════════════
+     SECTION 2 — PROCESSES & PROJECTS
+  ══════════════════════════════════════════════ */
+
+  /* Legend */
+  .legend-bar {
+    background:#162b1a; border-top:1px solid rgba(255,255,255,.07);
+    padding:10px 48px; display:flex; gap:20px; flex-wrap:wrap; align-items:center;
+  }
+  .legend-item { display:flex; align-items:center; gap:6px; font-size:11px; color:rgba(255,255,255,.55); }
+  .legend-dot { width:9px; height:9px; border-radius:2px; flex-shrink:0; }
+
+  /* Controls */
+  .controls {
+    padding:16px 48px 12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+    border-bottom:1px solid var(--border); background:var(--surface);
+    position:sticky; top:0; z-index:100; box-shadow:0 2px 12px rgba(0,0,0,.06);
+  }
+  .filter-label { font-size:11px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin-right:4px; }
+  .filter-btn {
+    font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500;
+    padding:5px 14px; border-radius:20px; border:1.5px solid var(--border);
+    background:transparent; color:var(--text); cursor:pointer; transition:all .18s;
+  }
+  .filter-btn:hover { border-color:var(--text); }
+  .filter-btn.active-all  { background:var(--text);  color:#fff; border-color:var(--text);  }
+  .filter-btn.active-eco  { background:var(--eco);   color:#fff; border-color:var(--eco);   }
+  .filter-btn.active-soc  { background:var(--soc);   color:#fff; border-color:var(--soc);   }
+  .filter-btn.active-dual { background:var(--dual);  color:#fff; border-color:var(--dual);  }
+  .filter-btn.active-ctx  { background:var(--ctx);   color:#fff; border-color:var(--ctx);   }
+  .filter-btn.active-gap  { background:var(--gap);   color:#fff; border-color:var(--gap);   }
+  .search-input {
+    font-family:'DM Sans',sans-serif; font-size:12px; padding:5px 14px;
+    border:1.5px solid var(--border); border-radius:20px; outline:none;
+    background:var(--bg); color:var(--text); width:200px; margin-left:auto;
+    transition:border-color .18s;
+  }
+  .search-input:focus { border-color:var(--eco); }
+
+  /* Stats */
+  .stats-row {
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--border); margin:0 48px 24px;
+    border-radius:10px; overflow:hidden; border:1px solid var(--border);
+  }
+  .stat-cell { background:var(--surface); padding:14px 20px; text-align:center; }
+  .stat-num { font-family:'Syne',sans-serif; font-size:26px; font-weight:800; color:var(--text); line-height:1; }
+  .stat-label { font-size:11px; color:var(--muted); margin-top:3px; text-transform:uppercase; letter-spacing:.5px; font-weight:500; }
+
+  /* Cards grid */
+  .main { padding:0 48px 48px; display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:18px; }
+
+  .process-card {
+    background:var(--surface); border-radius:12px; border:1px solid var(--border);
+    overflow:hidden; transition:transform .2s, box-shadow .2s; display:flex; flex-direction:column;
+  }
+  .process-card:hover { transform:translateY(-3px); box-shadow:0 10px 36px rgba(0,0,0,.1); }
+  .process-card.hidden { display:none; }
+
+  .card-header { padding:16px 18px 12px; display:flex; align-items:flex-start; gap:10px; cursor:pointer; user-select:none; }
+  .process-badge {
+    font-family:'Syne',sans-serif; font-size:11px; font-weight:700;
+    padding:4px 9px; border-radius:6px; white-space:nowrap; flex-shrink:0; margin-top:1px;
+  }
+  .badge-eco  { background:var(--eco-light);  color:var(--eco);  }
+  .badge-soc  { background:var(--soc-light);  color:var(--soc);  }
+  .badge-dual { background:var(--dual-light); color:var(--dual); }
+  .badge-ctx  { background:var(--ctx-light);  color:var(--ctx);  }
+  .badge-gap  { background:var(--gap-light);  color:var(--gap);  }
+  .card-title-area { flex:1; }
+  .process-id { font-size:10px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
+  .process-name { font-family:'Syne',sans-serif; font-size:14px; font-weight:700; line-height:1.25; color:var(--text); }
+  .expand-icon { font-size:16px; color:var(--muted); transition:transform .2s; flex-shrink:0; margin-top:3px; }
+  .process-card.expanded .expand-icon { transform:rotate(180deg); }
+
+  .process-desc { padding:0 18px 10px; font-size:11.5px; color:var(--muted); line-height:1.5; font-style:italic; border-bottom:1px solid var(--border); }
+
+  /* Index badge on card */
+  .card-indices { padding:8px 18px 0; display:flex; flex-wrap:wrap; gap:4px; }
+  .card-index-badge {
+    font-size:10px; font-weight:600; padding:2px 8px; border-radius:10px;
+    background:rgba(10,22,40,.08); color:var(--navy); border:1px solid rgba(10,22,40,.12);
+    cursor:pointer; transition:background .15s;
+  }
+  .card-index-badge:hover { background:rgba(10,22,40,.15); }
+
+  .card-body { max-height:0; overflow:hidden; transition:max-height .35s ease; }
+  .process-card.expanded .card-body { max-height:900px; }
+  .card-body-inner { padding:14px 18px 18px; }
+  .no-projects { font-size:12px; color:var(--muted); font-style:italic; padding:6px 0; }
+  .projects-label { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+
+  .project-item {
+    display:flex; flex-direction:column; gap:3px; padding:9px 11px;
+    border-radius:8px; background:var(--bg); margin-bottom:7px;
+    border-left:3px solid transparent; transition:background .15s;
+  }
+  .project-item:last-child { margin-bottom:0; }
+  .project-item:hover { background:#ede9e3; }
+  .project-item.eco-proj  { border-left-color:var(--eco-mid); }
+  .project-item.soc-proj  { border-left-color:var(--soc-mid); }
+  .project-item.dual-proj { border-left-color:var(--dual);    }
+  .project-item.gap-proj  { border-left-color:var(--gap);     }
+  .project-name  { font-size:12.5px; font-weight:500; color:var(--text); }
+  .project-agent { display:flex; align-items:center; gap:4px; font-size:11px; color:var(--muted); }
+  .agent-name    { font-weight:600; color:var(--text); }
+
+  .card-footer { padding:8px 18px 12px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .count-pill { font-size:11px; font-weight:500; padding:2px 9px; border-radius:12px; background:var(--bg); color:var(--muted); }
+  .count-num  { font-weight:700; color:var(--text); }
+
+  .empty-state { grid-column:1/-1; text-align:center; padding:48px; color:var(--muted); font-size:14px; }
+
+  /* Highlighted card */
+  .process-card.highlighted {
+    border-color: var(--eco-mid);
+    box-shadow: 0 0 0 2px var(--eco-mid);
+  }
+
+  /* ══════════════════════════════════════════════
+     SECTION 3 — PRIORITIES MAP
+  ══════════════════════════════════════════════ */
+  .priorities-bg {
+    background: var(--bg);
+    padding: 36px 48px 56px;
+  }
+  .priorities-intro {
+    max-width: 760px;
+    margin-bottom: 36px;
+  }
+  .priorities-intro-tag {
+    font-family:'Syne',sans-serif; font-size:10px; font-weight:700;
+    letter-spacing:3px; text-transform:uppercase; color:var(--eco);
+    margin-bottom:8px;
+  }
+  .priorities-intro h2 {
+    font-family:'Syne',sans-serif; font-size:clamp(18px,2.5vw,26px);
+    font-weight:800; color:var(--text); margin-bottom:10px;
+  }
+  .priorities-intro p {
+    font-size:13px; color:var(--muted); line-height:1.65;
+  }
+
+  /* Leverage legend */
+  .leverage-legend {
+    display:flex; gap:20px; flex-wrap:wrap; margin-bottom:36px; align-items:center;
+  }
+  .leverage-legend-label {
+    font-size:11px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--muted);
+  }
+  .lev-item { display:flex; align-items:center; gap:7px; font-size:11px; color:var(--text); }
+  .lev-dot { width:12px; height:12px; border-radius:50%; flex-shrink:0; }
+
+  /* Priority track */
+  .priority-track { display:flex; flex-direction:column; gap:0; position:relative; }
+  .priority-track::before {
+    content:'';
+    position:absolute;
+    left: 28px; top:0; bottom:0; width:2px;
+    background: linear-gradient(to bottom, #c0392b 0%, #e67e22 33%, #27ae60 66%, #1a6b3c 100%);
+    opacity:.25;
+  }
+
+  /* Priority card */
+  .prio-card {
+    display:flex; gap:20px; align-items:flex-start;
+    padding:24px 0;
+    border-bottom:1px solid var(--border);
+    position:relative;
+  }
+  .prio-card:last-child { border-bottom:none; }
+
+  .prio-rank-wrap {
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+    flex-shrink:0; width:58px;
+  }
+  .prio-rank {
+    width:42px; height:42px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Syne',sans-serif; font-size:18px; font-weight:800;
+    color:#fff; flex-shrink:0; position:relative; z-index:1;
+  }
+  .prio-rank.rank-1 { background:#c0392b; }
+  .prio-rank.rank-2 { background:#c0392b; }
+  .prio-rank.rank-3 { background:#e67e22; }
+  .prio-rank.rank-4 { background:#e67e22; }
+  .prio-rank.rank-5 { background:#27ae60; }
+  .prio-rank.rank-6 { background:#27ae60; }
+
+  .prio-leverage {
+    font-size:9px; font-weight:700; letter-spacing:.8px; text-transform:uppercase;
+    padding:2px 7px; border-radius:8px; white-space:nowrap;
+  }
+  .lev-critical  { background:#fdecea; color:#c0392b; }
+  .lev-high      { background:#fef3e2; color:#d35400; }
+  .lev-medium    { background:#e8f5ee; color:#1a6b3c; }
+
+  .prio-content { flex:1; }
+  .prio-header {
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;
+  }
+  .prio-type-badge {
+    font-family:'Syne',sans-serif; font-size:10px; font-weight:700;
+    padding:3px 9px; border-radius:5px; letter-spacing:.3px;
+  }
+  .ptype-structural   { background:#fdecea; color:#c0392b; }
+  .ptype-infra        { background:#fef3e2; color:#d35400; }
+  .ptype-institutional{ background:#e8eef8; color:#1e4b8a; }
+  .ptype-regulatory   { background:#e8f5ee; color:#1a6b3c; }
+  .ptype-monitoring   { background:var(--dual-light); color:var(--dual); }
+  .ptype-ecological   { background:#e8f5ee; color:#1a6b3c; }
+
+  .prio-title {
+    font-family:'Syne',sans-serif; font-size:15px; font-weight:700; color:var(--text);
+  }
+  .prio-desc {
+    font-size:12.5px; color:var(--muted); line-height:1.6; margin-bottom:10px;
+  }
+
+  /* Meta row */
+  .prio-meta {
+    display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+  }
+  .prio-meta-pill {
+    font-size:11px; padding:3px 10px; border-radius:12px;
+    background:var(--bg); border:1px solid var(--border); color:var(--text);
+  }
+  .prio-meta-pill span { font-weight:600; }
+
+  /* Process tags inside priority card */
+  .prio-processes { display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
+  .prio-proc-tag {
+    font-size:10px; font-weight:700; padding:2px 8px; border-radius:8px; cursor:pointer;
+    transition:opacity .15s;
+  }
+  .prio-proc-tag:hover { opacity:.7; }
+
+  /* Index affected row */
+  .prio-indices { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; align-items:center; }
+  .prio-idx-label { font-size:10px; color:var(--muted); font-weight:600; letter-spacing:.5px; text-transform:uppercase; }
+  .prio-idx-tag {
+    font-size:11px; padding:2px 9px; border-radius:8px; cursor:pointer;
+    background:rgba(10,22,40,.07); border:1px solid rgba(10,22,40,.1); color:var(--navy);
+    transition:background .15s;
+  }
+  .prio-idx-tag:hover { background:rgba(10,22,40,.14); }
+
+  /* Warning box */
+  .prio-warning {
+    margin-top:10px; padding:9px 12px; border-radius:8px;
+    background:#fff8e1; border-left:3px solid #f39c12;
+    font-size:11.5px; color:#7d5a00; line-height:1.5;
+  }
+  .prio-warning b { color:#5a3e00; }
+
+  /* Timescale bar */
+  .prio-timescale {
+    margin-top:8px; display:flex; align-items:center; gap:8px;
+  }
+  .prio-ts-label { font-size:10px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.5px; flex-shrink:0; }
+  .ts-bar { height:5px; border-radius:3px; }
+  .ts-months { background:#4a7fd4; width:60px; }
+  .ts-years  { background:#e67e22; width:100px; }
+  .ts-decades{ background:#c0392b; width:160px; }
+  .prio-ts-text { font-size:11px; color:var(--text); font-weight:500; }
+
+  /* Summary box */
+  .priorities-summary {
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--border); border-radius:10px; overflow:hidden;
+    border:1px solid var(--border); margin-bottom:36px;
+  }
+  .psumm-cell {
+    background:var(--surface); padding:16px 20px; text-align:center;
+  }
+  .psumm-num {
+    font-family:'Syne',sans-serif; font-size:24px; font-weight:800; line-height:1;
+  }
+  .psumm-label { font-size:11px; color:var(--muted); margin-top:3px; text-transform:uppercase; letter-spacing:.5px; }
+  .psumm-num.red    { color:#c0392b; }
+  .psumm-num.orange { color:#e67e22; }
+  .psumm-num.green  { color:#27ae60; }
+
+  /* ══════════════════════════════════════════════
+     SECTION 4 — AGENTS
+  ══════════════════════════════════════════════ */
+  .agents-bg {
+    padding: 36px 48px 56px;
+    background: var(--bg);
+  }
+  .agents-intro {
+    max-width: 680px;
+    margin-bottom: 32px;
+  }
+  .agents-intro-tag {
+    font-family:'Syne',sans-serif; font-size:10px; font-weight:700;
+    letter-spacing:3px; text-transform:uppercase; color:var(--soc);
+    margin-bottom:8px;
+  }
+  .agents-intro h2 {
+    font-family:'Syne',sans-serif; font-size:clamp(18px,2.5vw,26px);
+    font-weight:800; color:var(--text); margin-bottom:8px;
+  }
+  .agents-intro p { font-size:13px; color:var(--muted); line-height:1.6; }
+
+  .agents-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px,1fr));
+    gap:20px;
+  }
+
+  .agent-card {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    overflow:hidden;
+    transition:box-shadow .2s, transform .2s;
+  }
+  .agent-card:hover {
+    transform:translateY(-2px);
+    box-shadow:0 10px 36px rgba(0,0,0,.09);
+  }
+
+  .agent-card-header {
+    padding:20px 22px 16px;
+    border-bottom:1px solid var(--border);
+    display:flex; align-items:center; gap:14px;
+  }
+  .agent-avatar {
+    width:44px; height:44px; border-radius:10px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:20px; flex-shrink:0;
+  }
+  .agent-header-text { flex:1; min-width:0; }
+  .agent-name-text {
+    font-family:'Syne',sans-serif; font-size:15px; font-weight:800;
+    color:var(--text); line-height:1.2;
+  }
+  .agent-type-label {
+    font-size:11px; color:var(--muted); margin-top:2px; font-weight:400;
+  }
+  .agent-counts {
+    display:flex; gap:6px; flex-shrink:0;
+  }
+  .agent-count-pill {
+    font-size:11px; font-weight:600; padding:3px 10px;
+    border-radius:12px; background:var(--bg); color:var(--muted);
+    white-space:nowrap;
+  }
+  .agent-count-pill b { color:var(--text); }
+
+  .agent-card-body { padding:18px 22px 20px; }
+
+  .agent-section-label {
+    font-size:10px; font-weight:700; letter-spacing:1.5px;
+    text-transform:uppercase; color:var(--muted);
+    margin-bottom:10px; margin-top:14px;
+  }
+  .agent-section-label:first-child { margin-top:0; }
+
+  /* project rows inside agent card */
+  .agent-project-row {
+    display:flex; align-items:flex-start; gap:10px;
+    padding:9px 11px; border-radius:8px; background:var(--bg);
+    margin-bottom:6px; border-left:3px solid var(--eco-mid);
+    cursor:pointer; transition:background .15s;
+  }
+  .agent-project-row:last-child { margin-bottom:0; }
+  .agent-project-row:hover { background:#ede9e3; }
+  .agent-project-name { font-size:12.5px; font-weight:500; color:var(--text); flex:1; }
+
+  /* process tags inside agent card */
+  .agent-process-tags { display:flex; flex-wrap:wrap; gap:5px; }
+  .agent-proc-tag {
+    font-size:10px; font-weight:700; padding:2px 8px; border-radius:8px;
+    cursor:pointer; transition:opacity .15s;
+  }
+  .agent-proc-tag:hover { opacity:.7; }
+
+  /* ── RESPONSIVE ──────────────────────────────── */
+  @media (max-width:900px) {
+    .indices-grid { grid-template-columns:repeat(3,1fr); }
+  }
+  @media (max-width:640px) {
+    .header, .indices-bg, .legend-bar, .controls, .main { padding-left:20px; padding-right:20px; }
+    .stats-row { grid-template-columns:repeat(2,1fr); margin:0 20px 20px; }
+    .nav-tabs { padding:0 20px; overflow-x:auto; }
+    .indices-grid { grid-template-columns:repeat(2,1fr); }
+    .search-input { margin-left:0; width:100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-tag">BIO/MAS · Piracanga · Bahia · Census 2025</div>
+  <h1>Projects in <span>Piracanga</span></h1>
+  <div class="header-sub">Living indices · Ecological &amp; social processes · Active projects · Leading agents · GPTLEM v5.3</div>
+</div>
+
+<!-- NAV TABS -->
+<div class="nav-tabs">
+  <div class="nav-tab active" onclick="switchTab('indices', this)">📊 Living Dashboard</div>
+  <div class="nav-tab" onclick="switchTab('processes', this)">🗂 Processes &amp; Projects</div>
+  <div class="nav-tab" onclick="switchTab('priorities', this)">🎯 Priorities Map</div>
+  <div class="nav-tab" onclick="switchTab('agents', this)">👥 Agents</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TAB 1 — LIVING DASHBOARD
+══════════════════════════════════════════════ -->
+<div class="section active" id="tab-indices">
+  <div class="indices-bg">
+    <div class="indices-title">BIO/MAS · Five Main Indices</div>
+    <div class="indices-subtitle">Dashboard Piracanga Ecovillage</div>
+
+    <!-- Scale bar -->
+    <div class="scale-bar-wrap">
+      <span class="scale-label-0">0%</span>
+      <div>
+        <div class="scale-bar">
+          <div class="scale-seg" style="background:#c0392b;">Not at all</div>
+          <div class="scale-seg" style="background:#e67e22;">Poorly</div>
+          <div class="scale-seg" style="background:#f39c12;">Moderately</div>
+          <div class="scale-seg" style="background:#27ae60;">Well</div>
+          <div class="scale-seg" style="background:#1a8a50;">Very Well</div>
+        </div>
+        <div class="scale-ticks">
+          <span>20%</span><span>40%</span><span>60%</span><span>80%</span>
+        </div>
+      </div>
+      <span class="scale-label-100">100%</span>
+    </div>
+
+    <!-- 5 index cards -->
+    <div class="indices-grid" id="indices-grid"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TAB 2 — PROCESSES & PROJECTS
+══════════════════════════════════════════════ -->
+<div class="section" id="tab-processes">
+  <div class="legend-bar">
+    <div class="legend-item"><div class="legend-dot" style="background:#4caf7d;"></div> Ecological</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#4a7fd4;"></div> Social</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#9c4bac;"></div> Dual membership</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#c4763e;"></div> Causal context</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#c0392b;"></div> GAP</div>
+  </div>
+
+  <div class="controls">
+    <span class="filter-label">Filter:</span>
+    <button class="filter-btn active-all" onclick="setFilter('all',this)">All</button>
+    <button class="filter-btn" onclick="setFilter('eco',this)">🌿 Ecological</button>
+    <button class="filter-btn" onclick="setFilter('soc',this)">👥 Social</button>
+    <button class="filter-btn" onclick="setFilter('dual',this)">⬡ Dual</button>
+    <button class="filter-btn" onclick="setFilter('ctx',this)">↗ Context</button>
+    <button class="filter-btn" onclick="setFilter('gap',this)">⚠ GAP</button>
+    <input class="search-input" type="text" placeholder="Search process or project…" oninput="doSearch(this.value)" />
+  </div>
+
+  <div style="padding:24px 48px 0;">
+    <div class="stats-row">
+      <div class="stat-cell"><div class="stat-num">16</div><div class="stat-label">Mapped processes</div></div>
+      <div class="stat-cell"><div class="stat-num">14</div><div class="stat-label">Active projects</div></div>
+      <div class="stat-cell"><div class="stat-num">8</div><div class="stat-label">Agents / WGs</div></div>
+      <div class="stat-cell"><div class="stat-num">1</div><div class="stat-label">GAP identified</div></div>
+    </div>
+  </div>
+
+  <div class="main" id="cards-container"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TAB 3 — PRIORITIES MAP
+══════════════════════════════════════════════ -->
+<div class="section" id="tab-priorities">
+  <div class="priorities-bg">
+
+    <div class="priorities-intro">
+      <div class="priorities-intro-tag">GPTLEM v5.3 · Intervention Hierarchy</div>
+      <h2>Priorities Map for System Health</h2>
+      <p>The following priorities are derived directly from the GPTLEM analysis of Piracanga's social-ecological system. They are ordered by structural leverage — the degree to which addressing each process directly improves the system's overall health and prevents the degradation of the Living Dashboard indices. All six priorities are necessary; the ranking reflects urgency and causal depth.</p>
+    </div>
+
+    <div class="priorities-summary">
+      <div class="psumm-cell"><div class="psumm-num red">2</div><div class="psumm-label">Critical — act now</div></div>
+      <div class="psumm-cell"><div class="psumm-num orange">2</div><div class="psumm-label">High — plan now</div></div>
+      <div class="psumm-cell"><div class="psumm-num green">2</div><div class="psumm-label">Medium — sustain &amp; monitor</div></div>
+    </div>
+
+    <div class="leverage-legend">
+      <span class="leverage-legend-label">Leverage:</span>
+      <div class="lev-item"><div class="lev-dot" style="background:#c0392b;"></div> Critical</div>
+      <div class="lev-item"><div class="lev-dot" style="background:#e67e22;"></div> High</div>
+      <div class="lev-item"><div class="lev-dot" style="background:#27ae60;"></div> Medium</div>
+    </div>
+
+    <div class="priority-track" id="priority-track"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TAB 4 — AGENTS
+══════════════════════════════════════════════ -->
+<div class="section" id="tab-agents">
+  <div class="agents-bg">
+    <div class="agents-intro">
+      <div class="agents-intro-tag">Working Groups &amp; Organisations</div>
+      <h2>Agents</h2>
+      <p>Each agent below is a working group or organisation actively leading projects in Piracanga. Cards show all projects led by that agent and all the processes those projects address. Click any process tag to jump to its detail in Processes &amp; Projects.</p>
+    </div>
+    <div class="agents-grid" id="agents-grid"></div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   DATA
+═══════════════════════════════════════════ */
+
+const indices = [
+  {
+    id: 'landscape',
+    icon: '🌿',
+    name: 'Landscape Integrity Index',
+    score: 70,
+    question: 'Is the territory maintaining its ecological integrity?',
+    color: 'fill-lime',
+    hex: '#2ecc71',
+    subItems: ['Land Conversion (anthropised uses)', 'Integrated Protected Areas', 'More to come from OS field work'],
+    linkedProcesses: ['E1','E2','E3','E4','E5','E8']
+  },
+  {
+    id: 'water',
+    icon: '💧',
+    name: 'Water Care Index',
+    score: 86,
+    question: 'Is the territory taking care of the water in its whole cycle?',
+    color: 'fill-green',
+    hex: '#27ae60',
+    subItems: ['Access to Clean Water Source (A)', 'Watershed Quality Score (Q)', 'Sanitation Stewardship Score (S)'],
+    linkedProcesses: ['S5','S8']
+  },
+  {
+    id: 'wellbeing',
+    icon: '🧠',
+    name: 'Wellbeing Index',
+    score: 69,
+    question: 'Do people live well in this territory?',
+    color: 'fill-lime',
+    hex: '#2ecc71',
+    subItems: ['Affordable & Safe Housing', 'Access to Internet', 'Physical & Emotional Wellbeing', 'Health Services Access', 'Income Sufficiency'],
+    linkedProcesses: ['S1','S4','S6','S7']
+  },
+  {
+    id: 'trust',
+    icon: '🤝',
+    name: 'Trust Index',
+    score: 70,
+    question: 'Can this territory organise itself collectively?',
+    color: 'fill-lime',
+    hex: '#2ecc71',
+    subItems: ['Trust in Institutions', 'Neighborhood Trust', 'Collaboration Index', 'Political Participation', 'Love of Place'],
+    linkedProcesses: ['S1','S3','S6','X3']
+  },
+  {
+    id: 'waste',
+    icon: '♻️',
+    name: 'Waste Responsibility Index',
+    score: 90,
+    question: 'Is this territory reducing, treating, and properly disposing its waste?',
+    color: 'fill-green',
+    hex: '#27ae60',
+    subItems: ['Composting Adoption Score', 'Recycling Adoption Score'],
+    linkedProcesses: ['S5']
+  }
+];
+
+const processData = [
+  { id:"E1", type:"eco", name:"Atlantic Forest Degradation",
+    desc:"Head ecological process. 25–32% biomass loss and 23–31% species loss at biome scale. Self-contained at Piracanga.",
+    projects:[{name:"Reforestation",agent:"Escola da Natureza"},{name:"RPPN (Private Natural Heritage Reserve)",agent:"Escola da Natureza"}]},
+  { id:"E2", type:"eco", name:"Biomass Erosion",
+    desc:"451–525 Tg C lost across the biome. Part of E1. Local intensity at Piracanga not yet determined.",
+    projects:[{name:"Reforestation",agent:"Escola da Natureza"}]},
+  { id:"E3", type:"eco", name:"Biodiversity Erosion",
+    desc:"23–31% species loss. Extinction debt entailed. Part of E1.",
+    projects:[{name:"Native seedling nursery",agent:"Escola da Natureza"},{name:"Reforestation",agent:"Escola da Natureza"}]},
+  { id:"E4", type:"eco", name:"Biotic Homogenisation",
+    desc:"42% decline in endemic species. Part of E3 and independently of E1. Type ambiguity flagged.",
+    projects:[{name:"Native seedling nursery",agent:"Escola da Natureza"},{name:"Reforestation",agent:"Escola da Natureza"}]},
+  { id:"E5", type:"eco", name:"Edge Effect",
+    desc:"Penetrates 1.5 km from fragment edges. Part of E1. Piracanga fragment has edges — conditions met.",
+    projects:[]},
+  { id:"E6", type:"ctx", name:"Historical Deforestation",
+    desc:"Reduction from 130 Mha to 16 Mha of the biome. Causal context of E1, not part of E1. Structural precondition.",
+    projects:[]},
+  { id:"E8", type:"eco", name:"Protected Area Conservation (APA)",
+    desc:"Weak part of E1. APA category has limited effectiveness per de Lima et al. (2020). Impacts inside APA equivalent to private land.",
+    projects:[{name:"RPPN (Private Natural Heritage Reserve)",agent:"Escola da Natureza"},{name:"Condominium governance",agent:"GT Condomínio"}]},
+  { id:"S1", type:"soc", name:"Community Reproduction",
+    desc:"Head social process. 125 residents, 84 households. Fragile self-maintenance. 5 proximate thresholds identified.",
+    projects:[{name:"Condominium governance",agent:"GT Condomínio"},{name:"Socio-Environmental Fee",agent:"A.mor"}]},
+  { id:"S2", type:"soc", name:"Population Turnover",
+    desc:"52% of residents arrived less than 5 years ago. 41% permanence rate. 70% tenants. Part of S1.",
+    projects:[]},
+  { id:"S3", type:"soc", name:"Governance",
+    desc:"A.Mor holds 68.4% declared trust. Only 14.9% voted in last elections. Governance = community priority #1.",
+    projects:[{name:"Condominium governance",agent:"GT Condomínio"},{name:"Socio-Environmental Fee",agent:"A.mor"},{name:"Creation of the Village Intelligence Centre",agent:"GT Dados"}]},
+  { id:"S4", type:"soc", name:"Local Economy",
+    desc:"55% tourism-dependent. Median income R$ 4,500. 48% of non-owners report financial difficulty. Part of S1.",
+    projects:[{name:"Sunday market",agent:"GT Empreendedores"},{name:"Socio-Environmental Fee",agent:"A.mor"},{name:"Entrepreneurs Collective",agent:"GT Empreendedores"}]},
+  { id:"S5", type:"dual", name:"Environmental Practising",
+    desc:"98% composting, 99% waste separation, 60% water care. Most stable process. Dual membership: S1 and E1. No egressive markers.",
+    projects:[{name:"Environmental Education",agent:"Escola da Natureza"},{name:"Water Care Certification",agent:"Instituto Somos Água"},{name:"Beach clean-up collective actions",agent:"Praia Limpa"}]},
+  { id:"S6", type:"soc", name:"Belonging",
+    desc:"NPS 47. Nature = #1 attraction reason (106 citations). Part of S1.",
+    projects:[{name:"Racial Literacy",agent:"GT Equidade Racial"}]},
+  { id:"S7", type:"ctx", name:"Property–Residence Decoupling",
+    desc:"72% of landowners do not reside in Piracanga. 70% of residents are tenants. Causal context of S1. Already at threshold. No active intervention agent.",
+    projects:[{name:"Project to address low number of resident landowners (GAP)",agent:"GT Proprietários"}]},
+  { id:"S8", type:"soc", name:"Water Quality Improvement",
+    desc:"Trajectory 74% → 0% contamination. Part of S5, independently of E1. Only completed (perfective) process. Proof of concept.",
+    projects:[{name:"Hydrological Footprint Calculator",agent:"Instituto Somos Água"},{name:"In-depth water analyses",agent:"Instituto Somos Água"},{name:"Water Care Certification",agent:"Instituto Somos Água"}]},
+  { id:"X3", type:"ctx", name:"Inequalisation",
+    desc:"72% white residents in a 59% parda region. Income and belonging gaps. Causal context of S2 and S6.",
+    projects:[{name:"Racial Literacy",agent:"GT Equidade Racial"}]}
+];
+
+/* Map process → which indices link to it */
+const processIndexMap = {};
+indices.forEach(idx => {
+  idx.linkedProcesses.forEach(pid => {
+    if (!processIndexMap[pid]) processIndexMap[pid] = [];
+    processIndexMap[pid].push(idx);
+  });
+});
+
+/* ═══════════════════════════════════════════
+   RENDER INDICES
+═══════════════════════════════════════════ */
+function scoreColor(s) {
+  if (s < 20) return { cls:'fill-red',    hex:'#e74c3c' };
+  if (s < 40) return { cls:'fill-orange', hex:'#e67e22' };
+  if (s < 60) return { cls:'fill-yellow', hex:'#f1c40f' };
+  if (s < 80) return { cls:'fill-lime',   hex:'#2ecc71' };
+  return               { cls:'fill-green',  hex:'#27ae60' };
+}
+
+function buildIndices() {
+  const grid = document.getElementById('indices-grid');
+  const R = 36, C = 2 * Math.PI * R;
+  indices.forEach(idx => {
+    const { cls, hex } = scoreColor(idx.score);
+    const dash = (idx.score / 100) * C;
+    const pillsHTML = idx.linkedProcesses.map(pid => {
+      const proc = processData.find(p => p.id === pid);
+      const ptype = proc ? (pid === 'S7' ? 'gap' : proc.type) : 'soc';
+      const pillCls = { eco:'pill-eco', soc:'pill-soc', dual:'pill-dual', ctx:'pill-eco', gap:'pill-soc' }[ptype] || 'pill-soc';
+      return `<span class="process-link-pill ${pillCls}" onclick="jumpToProcess('${pid}')" title="Go to ${pid}">${pid}</span>`;
+    }).join('');
+
+    const subHTML = idx.subItems.map((s,i) =>
+      `<li><span class="sublist-num">${i+1}.</span>${s}</li>`).join('');
+
+    const card = document.createElement('div');
+    card.className = 'index-card';
+    card.innerHTML = `
+      <div class="donut-wrap">
+        <svg class="donut-svg" viewBox="0 0 88 88">
+          <circle class="donut-track" cx="44" cy="44" r="${R}"/>
+          <circle class="donut-fill ${cls}" cx="44" cy="44" r="${R}"
+            stroke-dasharray="${dash.toFixed(1)} ${C.toFixed(1)}"
+            stroke-dashoffset="0"/>
+        </svg>
+        <div class="donut-pct">
+          <span class="donut-icon">${idx.icon}</span>
+          <span class="donut-num">${idx.score}%</span>
+        </div>
+      </div>
+      <div class="index-name">${idx.name}</div>
+      <div class="index-question">${idx.question}</div>
+      <ul class="index-sublist">${subHTML}</ul>
+      <div class="process-links">${pillsHTML}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+/* ═══════════════════════════════════════════
+   RENDER PROCESS CARDS
+═══════════════════════════════════════════ */
+const typeColor  = { eco:'eco-proj', soc:'soc-proj', dual:'dual-proj', ctx:'ctx-proj', gap:'gap-proj' };
+const typeBadge  = {
+  eco:  ['badge-eco',  '🌿 Ecological'],
+  soc:  ['badge-soc',  '👥 Social'],
+  dual: ['badge-dual', '⬡ Dual Membership'],
+  ctx:  ['badge-ctx',  '↗ Causal Context'],
+  gap:  ['badge-gap',  '⚠ GAP']
+};
+
+function isGap(d) { return d.id === 'S7'; }
+function getEffectiveType(d) { return isGap(d) ? 'gap' : d.type; }
+
+function buildCards() {
+  const container = document.getElementById('cards-container');
+  processData.forEach(d => {
+    const etype = getEffectiveType(d);
+    const [badgeClass, badgeLabel] = typeBadge[etype] || typeBadge.soc;
+    const projColor = typeColor[d.type] || 'soc-proj';
+    const hasProjects = d.projects.length > 0;
+    const agentCount = [...new Set(d.projects.map(p => p.agent))].length;
+
+    // Linked index badges
+    const linkedIdxs = processIndexMap[d.id] || [];
+    const idxBadgesHTML = linkedIdxs.length
+      ? `<div class="card-indices">${linkedIdxs.map(idx =>
+          `<span class="card-index-badge" onclick="jumpToIndex('${idx.id}')" title="See ${idx.name}">${idx.icon} ${idx.name.replace(' Index','')}</span>`
+        ).join('')}</div>`
+      : '';
+
+    const projectsHTML = hasProjects
+      ? d.projects.map(p => `
+          <div class="project-item ${projColor}">
+            <div class="project-name">${p.name}</div>
+            <div class="project-agent"><span>◎</span><span class="agent-name">${p.agent}</span></div>
+          </div>`).join('')
+      : `<div class="no-projects">No projects mapped for this process.</div>`;
+
+    const card = document.createElement('div');
+    card.className = 'process-card';
+    card.id = 'proc-' + d.id;
+    card.dataset.type = etype;
+    card.dataset.search = (d.name+' '+d.id+' '+d.projects.map(p=>p.name+' '+p.agent).join(' ')).toLowerCase();
+    card.innerHTML = `
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="process-badge ${badgeClass}">${d.id}</span>
+        <div class="card-title-area">
+          <div class="process-id">${badgeLabel}</div>
+          <div class="process-name">${d.name}</div>
+        </div>
+        <span class="expand-icon">▾</span>
+      </div>
+      <div class="process-desc">${d.desc}</div>
+      ${idxBadgesHTML}
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="projects-label">Mapped projects (${d.projects.length})</div>
+          ${projectsHTML}
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="count-pill"><span class="count-num">${d.projects.length}</span> project${d.projects.length!==1?'s':''}</span>
+        ${hasProjects?`<span class="count-pill"><span class="count-num">${agentCount}</span> agent${agentCount!==1?'s':''}</span>`:''}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+/* ═══════════════════════════════════════════
+   INTERACTIONS
+═══════════════════════════════════════════ */
+function switchTab(tab, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  el.classList.add('active');
+}
+
+function toggleCard(header) {
+  header.closest('.process-card').classList.toggle('expanded');
+}
+
+/* Jump from index pill → process card */
+function jumpToProcess(pid) {
+  // Switch to processes tab
+  const procTab = document.querySelector('.nav-tab:nth-child(2)');
+  switchTab('processes', procTab);
+  setTimeout(() => {
+    const card = document.getElementById('proc-' + pid);
+    if (!card) return;
+    card.classList.remove('hidden');
+    card.classList.add('expanded', 'highlighted');
+    card.scrollIntoView({ behavior:'smooth', block:'center' });
+    setTimeout(() => card.classList.remove('highlighted'), 2000);
+  }, 80);
+}
+
+/* Jump from process badge → index tab */
+function jumpToIndex(iid) {
+  const idxTab = document.querySelector('.nav-tab:nth-child(1)');
+  switchTab('indices', idxTab);
+  setTimeout(() => {
+    const cards = document.querySelectorAll('.index-card');
+    const idx = indices.findIndex(i => i.id === iid);
+    if (cards[idx]) cards[idx].scrollIntoView({ behavior:'smooth', block:'center' });
+  }, 80);
+}
+
+let currentFilter = 'all';
+function setFilter(type, btn) {
+  currentFilter = type;
+  document.querySelectorAll('.filter-btn').forEach(b => b.className = 'filter-btn');
+  btn.classList.add('active-' + type);
+  applyFilters();
+}
+function doSearch(val) { applyFilters(val.toLowerCase().trim()); }
+function applyFilters(searchVal) {
+  const sv = searchVal !== undefined ? searchVal : document.querySelector('.search-input').value.toLowerCase().trim();
+  let visible = 0;
+  document.querySelectorAll('.process-card').forEach(card => {
+    const matchType = currentFilter === 'all' || card.dataset.type === currentFilter;
+    const matchSearch = !sv || card.dataset.search.includes(sv);
+    if (matchType && matchSearch) { card.classList.remove('hidden'); visible++; }
+    else card.classList.add('hidden');
+  });
+  const existing = document.querySelector('.empty-state');
+  if (existing) existing.remove();
+  if (visible === 0) {
+    const el = document.createElement('div');
+    el.className = 'empty-state';
+    el.textContent = 'No processes found for the selected filters.';
+    document.getElementById('cards-container').appendChild(el);
+  }
+}
+
+/* ═══════════════════════════════════════════
+   PRIORITIES DATA
+═══════════════════════════════════════════ */
+const priorities = [
+  {
+    rank: 1,
+    leverage: 'critical',
+    leverageLabel: 'Critical',
+    type: 'structural',
+    typeLabel: 'Structural',
+    title: 'Reverse Property–Residence Decoupling (S7)',
+    desc: 'S7 is the single causal root of five proximate social thresholds simultaneously eroding Community Reproduction (S1): high population transience, absentee ownership, governance disengagement, financial exclusion, and racial inequality. At 72% non-resident ownership, the system has already crossed the threshold. Without reversing or stabilising this dynamic, S1 will continue to erode and S5 — the key connector between social and ecological systems — will eventually lose its community substrate. This is the highest-leverage intervention in the entire system.',
+    timescale: 'decades',
+    linkedProcesses: ['S7', 'S1', 'S2', 'S3', 'S4'],
+    affectedIndices: ['wellbeing', 'trust'],
+    warning: 'S7 is self-reproducing and has been progressing for decades. No ingressive markers detected — it will not self-correct. Requires active policy and governance intervention. GT Proprietários is the only mapped agent, but the project remains a GAP.',
+    activeProjects: 'Project to address low number of resident landowners (GT Proprietários) — currently a GAP with no concrete initiative.'
+  },
+  {
+    rank: 2,
+    leverage: 'critical',
+    leverageLabel: 'Critical',
+    type: 'monitoring',
+    typeLabel: 'Monitoring',
+    title: 'Determine the S5 Stability Threshold (GAP 1)',
+    desc: 'S5 (Environmental Practising) is the structural connector between the social and ecological partitions — it is simultaneously a part-process of community life AND of Atlantic Forest degradation at Piracanga. Currently at 98–99% participation with no egressive markers, it is the most stable process in the system. However, we do not know the threshold at which S1\'s erosion would cause S5 to collapse. This is the most consequential unknown in the GPTLEM analysis. Resolving it through longitudinal data is an urgent research and governance priority.',
+    timescale: 'months',
+    linkedProcesses: ['S5', 'S1', 'E1'],
+    affectedIndices: ['waste', 'water', 'landscape'],
+    warning: 'If S5 is culturally driven (newcomers must be socialised), its threshold closely tracks S1\'s decline with a lag. If infrastructure-driven, the threshold is more distant. The GT Dados census cycle is the primary tool for detecting early signals of S5 degradation.',
+    activeProjects: 'Longitudinal monitoring via Census cycle (GT Dados). Environmental Education (Escola da Natureza). Water Care Certification (Instituto Somos Água).'
+  },
+  {
+    rank: 3,
+    leverage: 'high',
+    leverageLabel: 'High',
+    type: 'infra',
+    typeLabel: 'Infrastructural',
+    title: 'Harden S5\'s Material Basis',
+    desc: 'Make environmental practices persist through physical infrastructure defaults rather than culture alone: permanent composting systems, waste separation infrastructure, water monitoring equipment, and beach maintenance tools. The goal is to make S5\'s dual membership in both the social and ecological partitions independent of community composition turnover. If S5 becomes infrastructure-dependent rather than culture-dependent, it will survive even if S1 weakens further due to S7.',
+    timescale: 'years',
+    linkedProcesses: ['S5', 'S8', 'E1', 'E2', 'E3'],
+    affectedIndices: ['waste', 'water', 'landscape'],
+    warning: null,
+    activeProjects: 'Composting infrastructure (existing). Beach clean-up collective actions (Praia Limpa). Water Care Certification (Instituto Somos Água). Environmental Education (Escola da Natureza).'
+  },
+  {
+    rank: 4,
+    leverage: 'high',
+    leverageLabel: 'High',
+    type: 'institutional',
+    typeLabel: 'Institutional',
+    title: 'Strengthen Governance and the Census–Governance Cycle (S3)',
+    desc: 'The S8 Water Quality trajectory (74% → 0% contamination) is direct proof that data-informed collective action works at Piracanga. The census-governance cycle is the community\'s demonstrated and effective mode of territorial action. Strengthening S3 — institutional trust, participation rates, and A.Mor\'s mandate — provides an early detection and response mechanism for all other priorities. The creation of the Village Intelligence Centre (GT Dados) is the key institutional lever.',
+    timescale: 'years',
+    linkedProcesses: ['S3', 'S1', 'S6', 'S8'],
+    affectedIndices: ['trust', 'wellbeing', 'water'],
+    warning: 'Only 14.9% of residents voted in the last community elections, despite governance being the #1 stated priority. This gap between stated values and participation is itself a threshold risk for S3.',
+    activeProjects: 'Creation of Village Intelligence Centre (GT Dados). Condominium governance (GT Condomínio). Socio-Environmental Fee (A.mor).'
+  },
+  {
+    rank: 5,
+    leverage: 'medium',
+    leverageLabel: 'Medium',
+    type: 'ecological',
+    typeLabel: 'Ecological',
+    title: 'Expand Forest Restoration and Native Species Recovery (E3, E4)',
+    desc: 'Active reforestation with native species directly addresses Biodiversity Erosion (E3) and Biotic Homogenisation (E4) — both part-processes of the head ecological process E1. The existing RPPN and native seedling nursery are the right instruments. Expansion of these programs, combined with connectivity mapping and OS field work to determine Piracanga\'s ecological position within the biome distribution, will close GAP 3 and strengthen the Landscape Integrity Index.',
+    timescale: 'years',
+    linkedProcesses: ['E1', 'E2', 'E3', 'E4', 'E8'],
+    affectedIndices: ['landscape'],
+    warning: 'No site-specific biodiversity or biomass data for Piracanga currently exists (GAP 3). Ecological position within biome distribution (indices −0.6 to +0.4) is unknown. OS field work is listed but not yet active.',
+    activeProjects: 'Reforestation (Escola da Natureza). Native seedling nursery (Escola da Natureza). RPPN (Escola da Natureza).'
+  },
+  {
+    rank: 6,
+    leverage: 'medium',
+    leverageLabel: 'Medium',
+    type: 'regulatory',
+    typeLabel: 'Regulatory',
+    title: 'Upgrade Conservation Status Beyond APA (E8)',
+    desc: 'The current APA (Environmental Protection Area) category has documented limited effectiveness — de Lima et al. (2020) found that human-induced impacts inside APAs are as high as in private land. Seeking a stronger conservation designation (e.g., RPPN expansion) provides a second independent ecological part-process within E1-at-r\'s partition, reducing the system\'s sole dependence on S5 for ecological modulation. Lower leverage than social interventions but reduces systemic fragility.',
+    timescale: 'decades',
+    linkedProcesses: ['E8', 'E1'],
+    affectedIndices: ['landscape'],
+    warning: 'APA effectiveness is near-negligible per current evidence. If APA is treated as protective, the system is falsely resilient — S5 is in practice the sole ecological modulator. Upgrading conservation status is a structural backstop.',
+    activeProjects: 'RPPN (Escola da Natureza). Condominium governance (GT Condomínio).'
+  }
+];
+
+/* ═══════════════════════════════════════════
+   RENDER PRIORITIES
+═══════════════════════════════════════════ */
+function buildPriorities() {
+  const track = document.getElementById('priority-track');
+  const tsClass = { months:'ts-months', years:'ts-years', decades:'ts-decades' };
+  const tsText  = { months:'Months', years:'Years', decades:'Decades' };
+  const typeClass = {
+    structural:'ptype-structural', infra:'ptype-infra',
+    institutional:'ptype-institutional', regulatory:'ptype-regulatory',
+    monitoring:'ptype-monitoring', ecological:'ptype-ecological'
+  };
+
+  priorities.forEach(p => {
+    const procTagsHTML = p.linkedProcesses.map(pid => {
+      const proc = processData.find(d => d.id === pid);
+      const ptype = proc ? (pid==='S7'?'gap':proc.type) : 'soc';
+      const cls = {eco:'pill-eco',soc:'pill-soc',dual:'pill-dual',ctx:'pill-eco',gap:'pill-soc'}[ptype]||'pill-soc';
+      return `<span class="prio-proc-tag ${cls}" onclick="jumpToProcess('${pid}')" title="Go to ${pid}">${pid}</span>`;
+    }).join('');
+
+    const idxTagsHTML = p.affectedIndices.map(iid => {
+      const idx = indices.find(i => i.id === iid);
+      return idx ? `<span class="prio-idx-tag" onclick="jumpToIndex('${iid}')" title="See index">${idx.icon} ${idx.name.replace(' Index','')}</span>` : '';
+    }).join('');
+
+    const warningHTML = p.warning
+      ? `<div class="prio-warning">⚠ <b>Watch:</b> ${p.warning}</div>` : '';
+
+    const card = document.createElement('div');
+    card.className = 'prio-card';
+    card.innerHTML = `
+      <div class="prio-rank-wrap">
+        <div class="prio-rank rank-${p.rank}">${p.rank}</div>
+        <span class="prio-leverage lev-${p.leverage}">${p.leverageLabel}</span>
+      </div>
+      <div class="prio-content">
+        <div class="prio-header">
+          <span class="prio-type-badge ${typeClass[p.type]}">${p.typeLabel}</span>
+          <span class="prio-title">${p.title}</span>
+        </div>
+        <div class="prio-desc">${p.desc}</div>
+        <div class="prio-meta">
+          <div class="prio-processes">${procTagsHTML}</div>
+        </div>
+        <div class="prio-indices">
+          <span class="prio-idx-label">Indices affected:</span>
+          ${idxTagsHTML}
+        </div>
+        <div class="prio-timescale">
+          <span class="prio-ts-label">Timescale:</span>
+          <div class="ts-bar ${tsClass[p.timescale]}"></div>
+          <span class="prio-ts-text">${tsText[p.timescale]}</span>
+        </div>
+        ${warningHTML}
+        <div class="prio-meta" style="margin-top:10px;">
+          <div class="prio-meta-pill">🔧 <span>Active projects:</span> ${p.activeProjects}</div>
+        </div>
+      </div>
+    `;
+    track.appendChild(card);
+  });
+}
+
+/* ═══════════════════════════════════════════
+   AGENTS DATA & RENDER
+═══════════════════════════════════════════ */
+
+// Agent metadata
+const agentMeta = {
+  'Escola da Natureza':  { emoji:'🌿', type:'Civil Society Organisation', color:'#1a6b3c', bg:'#e8f5ee' },
+  'Instituto Somos Água':{ emoji:'💧', type:'Civil Society Organisation', color:'#1e4b8a', bg:'#e8eef8' },
+  'GT Condomínio':       { emoji:'🏘', type:'Working Group',              color:'#8a4a1e', bg:'#f6ede8' },
+  'A.mor':               { emoji:'⚖️', type:'Governance Body',            color:'#1e4b8a', bg:'#e8eef8' },
+  'GT Empreendedores':   { emoji:'🛒', type:'Working Group',              color:'#6b1e7a', bg:'#f2e8f6' },
+  'GT Dados':            { emoji:'📊', type:'Working Group',              color:'#0a1628', bg:'#e2e8f0' },
+  'GT Equidade Racial':  { emoji:'✊', type:'Working Group',              color:'#8a4a1e', bg:'#f6ede8' },
+  'Praia Limpa':         { emoji:'🏖', type:'Community Initiative',       color:'#1a6b3c', bg:'#e8f5ee' },
+  'GT Proprietários':    { emoji:'🏡', type:'Working Group',              color:'#c0392b', bg:'#fdecea' }
+};
+
+function buildAgents() {
+  // Collect all agents and their projects+processes
+  const agentMap = {}; // agentName → { projects: Set<name>, processes: Set<id> }
+
+  processData.forEach(proc => {
+    proc.projects.forEach(proj => {
+      if (!agentMap[proj.agent]) agentMap[proj.agent] = { projects: [], processes: new Set() };
+      // avoid duplicate project names
+      if (!agentMap[proj.agent].projects.find(p => p.name === proj.name)) {
+        agentMap[proj.agent].projects.push({ name: proj.name, procId: proc.id });
+      }
+      agentMap[proj.agent].processes.add(proc.id);
+    });
+  });
+
+  const grid = document.getElementById('agents-grid');
+
+  // Sort agents: most projects first
+  const sorted = Object.entries(agentMap).sort((a,b) => b[1].projects.length - a[1].projects.length);
+
+  sorted.forEach(([agentName, data]) => {
+    const meta = agentMeta[agentName] || { emoji:'◎', type:'Organisation', color:'#6b6b6b', bg:'#f5f3ef' };
+    const projCount = data.projects.length;
+    const procCount = data.processes.size;
+
+    // Project rows
+    const projRowsHTML = data.projects.map(proj => {
+      const proc = processData.find(p => p.id === proj.procId);
+      const ptype = proc ? (proj.procId==='S7'?'gap':proc.type) : 'soc';
+      const borderColor = {eco:'var(--eco-mid)',soc:'var(--soc-mid)',dual:'var(--dual)',ctx:'var(--ctx)',gap:'var(--gap)'}[ptype]||'var(--soc-mid)';
+      return `<div class="agent-project-row" style="border-left-color:${borderColor};" onclick="jumpToProcess('${proj.procId}')">
+        <div class="agent-project-name">${proj.name}</div>
+      </div>`;
+    }).join('');
+
+    // Process tags
+    const procTagsHTML = [...data.processes].map(pid => {
+      const proc = processData.find(p => p.id === pid);
+      const ptype = proc ? (pid==='S7'?'gap':proc.type) : 'soc';
+      const cls = {eco:'pill-eco',soc:'pill-soc',dual:'pill-dual',ctx:'pill-eco',gap:'pill-soc'}[ptype]||'pill-soc';
+      return `<span class="agent-proc-tag ${cls}" onclick="jumpToProcess('${pid}')">${pid}</span>`;
+    }).join('');
+
+    const card = document.createElement('div');
+    card.className = 'agent-card';
+    card.innerHTML = `
+      <div class="agent-card-header">
+        <div class="agent-avatar" style="background:${meta.bg}; color:${meta.color};">${meta.emoji}</div>
+        <div class="agent-header-text">
+          <div class="agent-name-text">${agentName}</div>
+          <div class="agent-type-label">${meta.type}</div>
+        </div>
+        <div class="agent-counts">
+          <div class="agent-count-pill"><b>${projCount}</b> project${projCount!==1?'s':''}</div>
+          <div class="agent-count-pill"><b>${procCount}</b> process${procCount!==1?'es':''}</div>
+        </div>
+      </div>
+      <div class="agent-card-body">
+        <div class="agent-section-label">Projects led</div>
+        ${projRowsHTML}
+        <div class="agent-section-label">Processes addressed</div>
+        <div class="agent-process-tags">${procTagsHTML}</div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+/* ═══════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════ */
+buildIndices();
+buildCards();
+buildPriorities();
+buildAgents();
+</script>
+</body>
+</html>
