@@ -496,6 +496,70 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--creme);color:#
   padding:20px;
 }
 /* ── END AGENT CARDS ── */
+
+/* ── ORG CARDS ── */
+.org-cards-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+  gap:14px;
+  padding:20px;
+}
+.org-card{
+  background:#fff;border-radius:14px;
+  border:1px solid #e5e7eb;
+  box-shadow:0 2px 6px rgba(0,0,0,.06);
+  cursor:pointer;
+  transition:box-shadow .2s,border-color .2s;
+  overflow:hidden;
+}
+.org-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.1);border-color:#95d5b2;}
+.org-card.open{border-color:#52b788;box-shadow:0 4px 16px rgba(82,183,136,.15);}
+.org-card-top{display:flex;justify-content:space-between;align-items:flex-start;padding:16px;}
+.org-card-left{flex:1;min-width:0;}
+.org-card-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-left:12px;}
+.org-card-name{font-size:14px;font-weight:700;color:#1b4332;margin-bottom:6px;line-height:1.3;}
+.org-card-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;}
+.org-foco,.org-presencial{font-size:11px;background:#f3f4f6;color:#555;padding:2px 8px;border-radius:10px;}
+.org-proj-badge{font-size:11px;background:#d1fae5;color:#065f46;padding:2px 8px;border-radius:10px;font-weight:600;}
+.org-missao{font-size:12px;color:#666;line-height:1.4;margin-bottom:4px;}
+.org-contacts{font-size:12px;color:#888;}
+.org-card-right .org-tipo-badge{font-size:11px;padding:3px 10px;border-radius:12px;font-weight:600;white-space:nowrap;}
+.badge-sem-fins{background:#dbeafe;color:#1e40af;}
+.badge-com-fins{background:#fef3c7;color:#92400e;}
+.badge-gt{background:#ede9fe;color:#5b21b6;}
+.badge-governanca{background:#d1fae5;color:#065f46;}
+.badge-caubi{background:#fee2e2;color:#991b1b;}
+.badge-outro{background:#f3f4f6;color:#374151;}
+.org-arrow{font-size:18px;color:#52b788;transition:transform .25s;display:block;line-height:1;}
+.org-card.open .org-arrow{transform:rotate(180deg);}
+/* Expand panel */
+.org-expand{
+  background:#f8fafc;
+  border-top:1px solid #e5e7eb;
+  padding:16px 16px 12px;
+}
+.org-expand-section{margin-bottom:14px;}
+.org-expand-section:last-child{margin-bottom:0;}
+.org-expand-label{
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:#52b788;margin-bottom:8px;
+}
+.org-proj-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;}
+.org-proj-item{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.org-proj-name{font-size:13px;font-weight:600;color:#1b4332;flex:1;}
+.org-no-proj{font-size:13px;color:#aaa;margin:0;}
+/* Process tags */
+.proc-tag{
+  font-size:10px;font-weight:700;padding:2px 6px;border-radius:8px;
+  display:inline-block;
+}
+.proc-s{background:#dbeafe;color:#1e40af;}
+.proc-e{background:#d1fae5;color:#065f46;}
+.proc-x{background:#ede9fe;color:#5b21b6;}
+.proc-desc-list{display:flex;flex-direction:column;gap:6px;}
+.proc-desc-item{display:flex;align-items:flex-start;gap:8px;}
+.proc-desc-text{font-size:12px;color:#555;line-height:1.4;}
+/* ── END ORG CARDS ── */
 </style>
 </head>
 <body>
@@ -536,8 +600,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--creme);color:#
   <!-- 5 Indices BIOMAS -->
   <div class="biomas-indices-section">
     <div class="biomas-indices-header">
-      <span class="biomas-label">BIO/MAS &middot; CINCO PRINCIPAIS &Iacute;NDICES</span>
-      <h2 class="biomas-title">Dashboard Piracanga Ecovillage</h2>
+      <h2 class="biomas-title">Painel de Inteligência Territorial</h2>
       <p class="biomas-sub">Clique em um &iacute;ndice para explorar os dados detalhados</p>
     </div>
     <div class="biomas-legend">
@@ -1756,7 +1819,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--creme);color:#
   <div class="agentes-wrap">
 
     <div class="ag-tabs">
-      <button class="ag-tab active" onclick="showAgTab('ag-agentes')">🧩 Agentes do Sistema</button>
+      <button class="ag-tab active" onclick="showAgTab('ag-agentes')">🧩 Tipos de Agentes do Território</button>
       <button class="ag-tab" onclick="showAgTab('ag-orgs')">🏛️ Organizações &amp; GTs</button>
       <button class="ag-tab" onclick="showAgTab('ag-projetos')">🚀 Projetos</button>
       <button class="ag-tab" onclick="showAgTab('ag-poder')">⚡ Poder &amp; Vulnerabilidade</button>
@@ -2068,11 +2131,719 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--creme);color:#
   </div>
 
   <div id="ag-orgs" class="ag-panel">
-      <div class="orgs-table-wrap">
-        <table class="orgs-table">
-          <thead><tr><th>Organização</th><th>Tipo</th><th>Descrição / Função</th></tr></thead>
-          <tbody><tr><td><strong>Tartaru </strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Axé mantras </strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Casas Piracanga</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Regenera Piracanga</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Casa Iemanjá</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Fazenda Prazeres</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Frutos da TErra</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>FRANCIS - Sistemas Eletricos</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Escola Almar</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Espaço Dharma</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Kokar</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Amo Piracanga</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Instituto Somos Água</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Plante!</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Ancestral Terapeutica</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Cantim da Vila</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Escola da Natureza </strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Econnect</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Vila dos anjos</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Nego (saneamento)</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Gota d&#x27;Água </strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Unah</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Projeto Praia Limpa</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>A.MOR Associação de Moradores da Bacia do Rio Piracanga</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Osho Bahia</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Karuh</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>GT Feira</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Duhari</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Gingerz</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Instituto Inkiri</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Casa Dourada</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Terapeutas Piracanga (alguém da Unah)?</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>GT Estrada</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>GT Dengue</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>GT Emergencias</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>CUDS</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>Motoristas</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>GT EMPREENDEDORES</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>GT DADOS</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>GT EQUIDADE RACIAL</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>GT CONDOMÍNIO</strong></td><td></td><td style="color:#555;"></td></tr><tr><td><strong>GT GOVERNANÇA</strong></td><td></td><td style="color:#555;"></td></tr></tbody>
-        </table>
+      <div class="org-cards-grid">
+        <div class="org-card has-expand" onclick="toggleOrgExpand(0)" id="org-card-0">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Tartaru</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">⏸ Indisponível</span></div>
+      <div class="org-missao">Conservação das tartarugas-marinhas</div>
+      <div class="org-contacts">👤 Batista · Sarah</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-0">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-0" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(1)" id="org-card-1">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Axé mantras</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">🏠 Presencial</span></div>
+      <div class="org-missao">Axé mantras | mistura de massala com dendê! Nossa roda de mantras acontece às quartas em @unahpiracanga_ .</div>
+      <div class="org-contacts">👤 Bernardo</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-1">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-1" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(2)" id="org-card-2">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Casas Piracanga</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">💻 Online</span></div>
+      
+      <div class="org-contacts">👤 Bruno · Zé Luis</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-2">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-2" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(3)" id="org-card-3">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Regenera Piracanga</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">💻 Online</span></div>
+      
+      <div class="org-contacts">👤 Bruno</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-3">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-3" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(4)" id="org-card-4">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Casa Iemanjá</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">⏸ Indisponível</span></div>
+      
+      <div class="org-contacts">👤 Caio</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-4">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-4" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(5)" id="org-card-5">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Fazenda Prazeres</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">⏸ Indisponível</span></div>
+      
+      <div class="org-contacts">👤 Clever</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-5">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-5" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(6)" id="org-card-6">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Frutos da TErra</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">-</span></div>
+      
+      <div class="org-contacts">👤 Flavia</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-6">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-6" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(7)" id="org-card-7">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">FRANCIS - Sistemas Eletricos</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">🏠 Presencial</span></div>
+      
+      <div class="org-contacts">👤 Francis</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-7">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-7" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(8)" id="org-card-8">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Escola Almar</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">🏠 Presencial</span></div>
+      
+      <div class="org-contacts">👤 Fred</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-8">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-8" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(9)" id="org-card-9">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Espaço Dharma</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">-</span></div>
+      
+      <div class="org-contacts">👤 Gabi Unibazo · Eliane</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-9">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-9" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(10)" id="org-card-10">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Kokar</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">🏠 Presencial</span></div>
+      
+      <div class="org-contacts">👤 Giselle</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-10">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-10" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(11)" id="org-card-11">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Amo Piracanga</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">⏸ Indisponível</span></div>
+      
+      <div class="org-contacts">👤 João Vianna</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-11">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-11" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(12)" id="org-card-12">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Instituto Somos Água</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">🏠 Presencial</span><span class="org-proj-badge" title="Projetos mapeados">📁 3 projetos</span></div>
+      
+      <div class="org-contacts">👤 Juli · Vanessa Manfrim</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-12">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-12" style="display:none;">
+      <div class="org-expand-section">
+        <div class="org-expand-label">Projetos</div>
+        <ul class="org-proj-list"><li class="org-proj-item"><span class="org-proj-name">Calculadora Pegada Hidrológica</span><span class="proc-tag proc-s" title="Gestão hídrica e acesso à água de qualidade">S8</span></li><li class="org-proj-item"><span class="org-proj-name">Análises de Agua mais aprofundadas</span><span class="proc-tag proc-s" title="Gestão hídrica e acesso à água de qualidade">S8</span></li><li class="org-proj-item"><span class="org-proj-name">Certificação de Cuidado com as Águas</span><span class="proc-tag proc-s" title="Gestão hídrica e acesso à água de qualidade">S8</span> <span class="proc-tag proc-s" title="Educação ambiental e socioambiental">S5</span></li></ul>
+      </div>
+      <div class="org-expand-section">
+        <div class="org-expand-label">Indicadores impactados</div>
+        <div class="proc-desc-list"><div class="proc-desc-item"><span class="proc-tag proc-s">S5</span><span class="proc-desc-text">Educação ambiental e socioambiental</span></div><div class="proc-desc-item"><span class="proc-tag proc-s">S8</span><span class="proc-desc-text">Gestão hídrica e acesso à água de qualidade</span></div></div>
+      </div>
+    </div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(13)" id="org-card-13">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Plante!</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">🏠 Presencial</span></div>
+      
+      <div class="org-contacts">👤 Juli</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-13">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-13" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(14)" id="org-card-14">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Ancestral Terapeutica</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">⏸ Indisponível</span></div>
+      
+      <div class="org-contacts">👤 Keu</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-14">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-14" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(15)" id="org-card-15">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Cantim da Vila</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">🏠 Presencial</span></div>
+      
+      <div class="org-contacts">👤 Luana Pina</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-15">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-15" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(16)" id="org-card-16">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Escola da Natureza</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">🏠 Presencial</span><span class="org-proj-badge" title="Projetos mapeados">📁 3 projetos</span></div>
+      
+      <div class="org-contacts">👤 Maira · Diana</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-16">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-16" style="display:none;">
+      <div class="org-expand-section">
+        <div class="org-expand-label">Projetos</div>
+        <ul class="org-proj-list"><li class="org-proj-item"><span class="org-proj-name">Viveiro de mudas nativas</span><span class="proc-tag proc-e" title="Biodiversidade — fauna e flora nativa">E4</span> <span class="proc-tag proc-e" title="Restauração ecológica e revegetação">E3</span></li><li class="org-proj-item"><span class="org-proj-name">Reflorestamento</span><span class="proc-tag proc-e" title="Biodiversidade — fauna e flora nativa">E4</span> <span class="proc-tag proc-e" title="Restauração ecológica e revegetação">E3</span> <span class="proc-tag proc-e" title="Proteção e ampliação do território ecológico (RPPN, condomínio etc)">E8</span></li><li class="org-proj-item"><span class="org-proj-name">Educação Ambiental</span><span class="proc-tag proc-s" title="Educação ambiental e socioambiental">S5</span></li></ul>
+      </div>
+      <div class="org-expand-section">
+        <div class="org-expand-label">Indicadores impactados</div>
+        <div class="proc-desc-list"><div class="proc-desc-item"><span class="proc-tag proc-e">E3</span><span class="proc-desc-text">Restauração ecológica e revegetação</span></div><div class="proc-desc-item"><span class="proc-tag proc-e">E4</span><span class="proc-desc-text">Biodiversidade — fauna e flora nativa</span></div><div class="proc-desc-item"><span class="proc-tag proc-e">E8</span><span class="proc-desc-text">Proteção e ampliação do território ecológico (RPPN, condomínio etc)</span></div><div class="proc-desc-item"><span class="proc-tag proc-s">S5</span><span class="proc-desc-text">Educação ambiental e socioambiental</span></div></div>
+      </div>
+    </div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(17)" id="org-card-17">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Econnect</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">-</span></div>
+      
+      <div class="org-contacts">👤 Marcelo Pera</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-17">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-17" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(18)" id="org-card-18">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Vila dos anjos</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">🏠 Presencial</span></div>
+      
+      <div class="org-contacts">👤 Nato · Mika</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-18">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-18" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(19)" id="org-card-19">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Nego (saneamento)</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">🏠 Presencial</span></div>
+      
+      <div class="org-contacts">👤 Nego</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-caubi">Caubi</span>
+      <span class="org-arrow" id="org-arrow-19">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-19" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(20)" id="org-card-20">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Gota d'Água</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">🏠 Presencial</span></div>
+      
+      <div class="org-contacts">👤 Nicolle</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-20">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-20" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(21)" id="org-card-21">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Unah</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">⏸ Indisponível</span></div>
+      
+      <div class="org-contacts">👤 Norton · Diego</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-21">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-21" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(22)" id="org-card-22">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Projeto Praia Limpa</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">⏸ Indisponível</span><span class="org-proj-badge" title="Projetos mapeados">📁 1 projeto</span></div>
+      
+      <div class="org-contacts">👤 Roni · Sue</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-22">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-22" style="display:none;">
+      <div class="org-expand-section">
+        <div class="org-expand-label">Projetos</div>
+        <ul class="org-proj-list"><li class="org-proj-item"><span class="org-proj-name">Mutirões para coletar lixo da praia</span><span class="proc-tag proc-s" title="Educação ambiental e socioambiental">S5</span></li></ul>
+      </div>
+      <div class="org-expand-section">
+        <div class="org-expand-label">Indicadores impactados</div>
+        <div class="proc-desc-list"><div class="proc-desc-item"><span class="proc-tag proc-s">S5</span><span class="proc-desc-text">Educação ambiental e socioambiental</span></div></div>
+      </div>
+    </div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(23)" id="org-card-23">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">A.MOR Associação de Moradores da Bacia do Rio Piracanga</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">🏠 Presencial</span><span class="org-proj-badge" title="Projetos mapeados">📁 1 projeto</span></div>
+      
+      <div class="org-contacts">👤 Santi · Cris Guimarães</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-governanca">Governança</span>
+      <span class="org-arrow" id="org-arrow-23">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-23" style="display:none;">
+      <div class="org-expand-section">
+        <div class="org-expand-label">Projetos</div>
+        <ul class="org-proj-list"><li class="org-proj-item"><span class="org-proj-name">Taxa Sócio Ambiental</span><span class="proc-tag proc-s" title="Economia local, geração de renda e empreendedorismo">S4</span> <span class="proc-tag proc-s" title="Participação e governança comunitária">S1</span> <span class="proc-tag proc-s" title="Dados, inteligência territorial e gestão da informação (BIOMAS)">S3</span></li></ul>
+      </div>
+      <div class="org-expand-section">
+        <div class="org-expand-label">Indicadores impactados</div>
+        <div class="proc-desc-list"><div class="proc-desc-item"><span class="proc-tag proc-s">S1</span><span class="proc-desc-text">Participação e governança comunitária</span></div><div class="proc-desc-item"><span class="proc-tag proc-s">S3</span><span class="proc-desc-text">Dados, inteligência territorial e gestão da informação (BIOMAS)</span></div><div class="proc-desc-item"><span class="proc-tag proc-s">S4</span><span class="proc-desc-text">Economia local, geração de renda e empreendedorismo</span></div></div>
+      </div>
+    </div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(24)" id="org-card-24">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Osho Bahia</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">💻 Online</span></div>
+      
+      <div class="org-contacts">👤 Sasha</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-24">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-24" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(25)" id="org-card-25">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Karuh</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">🏠 Presencial</span></div>
+      
+      <div class="org-contacts">👤 Sheila · Adri</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-25">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-25" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(26)" id="org-card-26">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">GT Feira</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">-</span></div>
+      
+      <div class="org-contacts">👤 Tilele · Isabela</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-gt">GT</span>
+      <span class="org-arrow" id="org-arrow-26">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-26" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(27)" id="org-card-27">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Duhari</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">⏸ Indisponível</span></div>
+      
+      <div class="org-contacts">👤 Yu</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-27">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-27" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(28)" id="org-card-28">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Gingerz</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">⏸ Indisponível</span></div>
+      
+      <div class="org-contacts">👤 Zaida</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-28">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-28" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(29)" id="org-card-29">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Instituto Inkiri</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">🏠 Presencial</span><span class="org-proj-badge" title="Projetos mapeados">📁 1 projeto</span></div>
+      
+      <div class="org-contacts">👤 Zé Luiz · Jana</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-29">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-29" style="display:none;">
+      <div class="org-expand-section">
+        <div class="org-expand-label">Projetos</div>
+        <ul class="org-proj-list"><li class="org-proj-item"><span class="org-proj-name">RPPN</span><span class="proc-tag proc-e" title="Proteção e ampliação do território ecológico (RPPN, condomínio etc)">E8</span></li></ul>
+      </div>
+      <div class="org-expand-section">
+        <div class="org-expand-label">Indicadores impactados</div>
+        <div class="proc-desc-list"><div class="proc-desc-item"><span class="proc-tag proc-e">E8</span><span class="proc-desc-text">Proteção e ampliação do território ecológico (RPPN, condomínio etc)</span></div></div>
+      </div>
+    </div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(30)" id="org-card-30">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Casa Dourada</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-presencial">⏸ Indisponível</span></div>
+      
+      <div class="org-contacts">👤 Jana e Lourenço</div>
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-30">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-30" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(31)" id="org-card-31">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Terapeutas Piracanga (alguém da Unah)?</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span></div>
+      
+      
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-gt">GT</span>
+      <span class="org-arrow" id="org-arrow-31">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-31" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(32)" id="org-card-32">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">GT Estrada</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span></div>
+      
+      
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-gt">GT</span>
+      <span class="org-arrow" id="org-arrow-32">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-32" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(33)" id="org-card-33">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">GT Dengue</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span></div>
+      
+      
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-gt">GT</span>
+      <span class="org-arrow" id="org-arrow-33">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-33" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(34)" id="org-card-34">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">GT Emergencias</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span></div>
+      
+      
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-gt">GT</span>
+      <span class="org-arrow" id="org-arrow-34">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-34" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(35)" id="org-card-35">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">CUDS</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span></div>
+      
+      
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-com-fins">Com fins lucrativos</span>
+      <span class="org-arrow" id="org-arrow-35">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-35" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(36)" id="org-card-36">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">Motoristas</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span></div>
+      
+      
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-gt">GT</span>
+      <span class="org-arrow" id="org-arrow-36">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-36" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(37)" id="org-card-37">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">GT EMPREENDEDORES</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-proj-badge" title="Projetos mapeados">📁 2 projetos</span></div>
+      
+      
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-gt">GT</span>
+      <span class="org-arrow" id="org-arrow-37">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-37" style="display:none;">
+      <div class="org-expand-section">
+        <div class="org-expand-label">Projetos</div>
+        <ul class="org-proj-list"><li class="org-proj-item"><span class="org-proj-name">Feira de domingo</span><span class="proc-tag proc-s" title="Economia local, geração de renda e empreendedorismo">S4</span></li><li class="org-proj-item"><span class="org-proj-name">Coletivo de Empreendedores</span><span class="proc-tag proc-s" title="Economia local, geração de renda e empreendedorismo">S4</span></li></ul>
+      </div>
+      <div class="org-expand-section">
+        <div class="org-expand-label">Indicadores impactados</div>
+        <div class="proc-desc-list"><div class="proc-desc-item"><span class="proc-tag proc-s">S4</span><span class="proc-desc-text">Economia local, geração de renda e empreendedorismo</span></div></div>
+      </div>
+    </div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(38)" id="org-card-38">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">GT DADOS</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-proj-badge" title="Projetos mapeados">📁 1 projeto</span></div>
+      
+      
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-gt">GT</span>
+      <span class="org-arrow" id="org-arrow-38">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-38" style="display:none;">
+      <div class="org-expand-section">
+        <div class="org-expand-label">Projetos</div>
+        <ul class="org-proj-list"><li class="org-proj-item"><span class="org-proj-name">Criação do Centro de Inteligencia da Vila</span><span class="proc-tag proc-s" title="Dados, inteligência territorial e gestão da informação (BIOMAS)">S3</span></li></ul>
+      </div>
+      <div class="org-expand-section">
+        <div class="org-expand-label">Indicadores impactados</div>
+        <div class="proc-desc-list"><div class="proc-desc-item"><span class="proc-tag proc-s">S3</span><span class="proc-desc-text">Dados, inteligência territorial e gestão da informação (BIOMAS)</span></div></div>
+      </div>
+    </div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(39)" id="org-card-39">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">GT EQUIDADE RACIAL</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-proj-badge" title="Projetos mapeados">📁 1 projeto</span></div>
+      
+      
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-gt">GT</span>
+      <span class="org-arrow" id="org-arrow-39">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-39" style="display:none;">
+      <div class="org-expand-section">
+        <div class="org-expand-label">Projetos</div>
+        <ul class="org-proj-list"><li class="org-proj-item"><span class="org-proj-name">Letramento Racial</span><span class="proc-tag proc-s" title="Equidade, diversidade e inclusão social">S6</span> <span class="proc-tag proc-x" title="Formação, capacitação e transferência de conhecimento">X3</span></li></ul>
+      </div>
+      <div class="org-expand-section">
+        <div class="org-expand-label">Indicadores impactados</div>
+        <div class="proc-desc-list"><div class="proc-desc-item"><span class="proc-tag proc-s">S6</span><span class="proc-desc-text">Equidade, diversidade e inclusão social</span></div><div class="proc-desc-item"><span class="proc-tag proc-x">X3</span><span class="proc-desc-text">Formação, capacitação e transferência de conhecimento</span></div></div>
+      </div>
+    </div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(40)" id="org-card-40">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">GT CONDOMÍNIO</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span><span class="org-proj-badge" title="Projetos mapeados">📁 1 projeto</span></div>
+      
+      
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-gt">GT</span>
+      <span class="org-arrow" id="org-arrow-40">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-40" style="display:none;">
+      <div class="org-expand-section">
+        <div class="org-expand-label">Projetos</div>
+        <ul class="org-proj-list"><li class="org-proj-item"><span class="org-proj-name">Condomínio</span><span class="proc-tag proc-e" title="Proteção e ampliação do território ecológico (RPPN, condomínio etc)">E8</span> <span class="proc-tag proc-s" title="Dados, inteligência territorial e gestão da informação (BIOMAS)">S3</span></li></ul>
+      </div>
+      <div class="org-expand-section">
+        <div class="org-expand-label">Indicadores impactados</div>
+        <div class="proc-desc-list"><div class="proc-desc-item"><span class="proc-tag proc-e">E8</span><span class="proc-desc-text">Proteção e ampliação do território ecológico (RPPN, condomínio etc)</span></div><div class="proc-desc-item"><span class="proc-tag proc-s">S3</span><span class="proc-desc-text">Dados, inteligência territorial e gestão da informação (BIOMAS)</span></div></div>
+      </div>
+    </div>
+</div>
+<div class="org-card has-expand" onclick="toggleOrgExpand(41)" id="org-card-41">
+  <div class="org-card-top">
+    <div class="org-card-left">
+      <div class="org-card-name">GT GOVERNANÇA</div>
+      <div class="org-card-meta"><span class="org-foco">📍 Local</span></div>
+      
+      
+    </div>
+    <div class="org-card-right">
+      <span class="org-tipo-badge badge-gt">GT</span>
+      <span class="org-arrow" id="org-arrow-41">▾</span>
+    </div>
+  </div>
+  <div class="org-expand" id="org-expand-41" style="display:none;"><p class="org-no-proj">Nenhum projeto mapeado</p></div>
+</div>
+
       </div>
     </div>
 
@@ -2409,8 +3180,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--creme);color:#
   <!-- 5 Indices BIOMAS -->
   <div class="biomas-indices-section">
     <div class="biomas-indices-header">
-      <span class="biomas-label">BIO/MAS &middot; CINCO PRINCIPAIS &Iacute;NDICES</span>
-      <h2 class="biomas-title">Dashboard Piracanga Ecovillage</h2>
+      <h2 class="biomas-title">Painel de Inteligência Territorial</h2>
       <p class="biomas-sub">Clique em um &iacute;ndice para explorar os dados detalhados</p>
     </div>
     <div class="biomas-legend">
@@ -3551,7 +4321,46 @@ window.addEventListener('DOMContentLoaded', () => {
   // Maps init on user click via toggleMapa()
   // Casas table rendered by renderCasas('todos') at census JS load
 });
+
+function toggleOrgExpand(idx) {
+  var card = document.getElementById('org-card-' + idx);
+  var panel = document.getElementById('org-expand-' + idx);
+  if (!card || !panel) return;
+  var isOpen = card.classList.contains('open');
+  if (isOpen) {
+    panel.style.display = 'none';
+    card.classList.remove('open');
+  } else {
+    panel.style.display = 'block';
+    card.classList.add('open');
+    card.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  }
+}
 </script>
 
+
+<footer class="site-footer">
+  Powered by <a href="https://biomas.ai" target="_blank" rel="noopener">Biomas.ai</a>
+</footer>
+
+<style>
+.site-footer{
+  position:fixed;bottom:0;left:0;right:0;
+  text-align:center;
+  padding:6px 0;
+  background:rgba(11,30,20,.88);
+  backdrop-filter:blur(6px);
+  font-size:11px;
+  color:rgba(255,255,255,.55);
+  z-index:9999;
+  letter-spacing:.5px;
+}
+.site-footer a{
+  color:#52b788;
+  text-decoration:none;
+  font-weight:600;
+}
+.site-footer a:hover{color:#95d5b2;}
+</style>
 </body>
 </html>
